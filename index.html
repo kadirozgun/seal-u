@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: wss: http://localhost:* ws://localhost:* http://127.0.0.1:* ws://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f2f4f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1417" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Seal U</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="signin" hidden>
+    <h1>Seal U</h1>
+    <p>Aracınızdaki OverDrive uygulamasına bağlanın.</p>
+    <form id="signin-form" novalidate>
+      <label for="address">Araç adresi</label>
+      <input id="address" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="https://…" required>
+      <small>OverDrive’da Tailscale’i açınca görünen, https:// ile başlayan adres.</small>
+      <label for="code">Erişim kodu</label>
+      <input id="code" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" required>
+      <small>Araçtaki OverDrive’da Kontrol paneli ekranında yazar.</small>
+      <p class="error" id="signin-error" role="alert" hidden></p>
+      <button class="primary" id="signin-button">Giriş yap</button>
+    </form>
+  </main>
+
+  <main id="home" hidden>
+    <header>
+      <h1>Seal U</h1>
+      <p id="state" aria-live="polite">Bağlanıyor…</p>
+    </header>
+    <p class="notice error" id="problem" role="alert" hidden></p>
+    <a class="notice" id="opened" target="_blank" rel="noopener" hidden>Uyarının kaydını aç</a>
+
+    <section class="live" aria-label="Canlı kamera">
+      <div class="screen">
+        <canvas id="picture" width="1280" height="960"></canvas>
+        <div class="cover" id="cover">
+          <button class="primary" id="live-start">Canlı kamerayı aç</button>
+          <p id="live-text" role="status"></p>
+        </div>
+      </div>
+      <div class="views" id="views" role="group" aria-label="Kamera seçimi">
+        <button data-view="0" aria-pressed="true">Hepsi</button>
+        <button data-view="1" aria-pressed="false">Ön</button>
+        <button data-view="3" aria-pressed="false">Arka</button>
+        <button data-view="4" aria-pressed="false">Sol</button>
+        <button data-view="2" aria-pressed="false">Sağ</button>
+      </div>
+      <button class="quiet" id="live-stop" hidden>Kamerayı kapat</button>
+    </section>
+
+    <dl class="facts">
+      <div><dt>Batarya</dt><dd id="battery">–</dd></div>
+      <div><dt>Yakıt</dt><dd id="fuel">–</dd></div>
+      <div class="wide"><dt>Menzil</dt><dd id="range">–</dd><dd class="detail" id="range-detail"></dd></div>
+    </dl>
+    <a class="row" id="map" target="_blank" rel="noopener" hidden>Aracın konumunu haritada aç</a>
+
+    <section aria-labelledby="alerts-title">
+      <h2 id="alerts-title">Uyarılar</h2>
+      <div class="notice" id="push" hidden>
+        <p id="push-text"></p>
+        <button id="push-on" hidden>Bildirimleri aç</button>
+      </div>
+      <ul id="alerts"></ul>
+      <p class="empty" id="alerts-empty" hidden></p>
+      <a class="row" id="recordings" target="_blank" rel="noopener">Tüm kamera kayıtları</a>
+    </section>
+
+    <footer>
+      <p id="updated"></p>
+      <button class="quiet" id="refresh">Yenile</button>
+      <button class="quiet" id="signout">Çıkış yap</button>
+    </footer>
+  </main>
+
+  <script src="js/vendor/SotaPlayer.js" defer></script>
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>
